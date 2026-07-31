@@ -61,6 +61,21 @@ st.set_page_config(
 inject_css()
 
 SETTINGS = Settings()
+
+# 공개용 화면 설정은 이전 버전의 settings.py와 섞여 배포되더라도
+# 앱이 중단되지 않도록 getattr()으로 안전하게 읽는다.
+# 최신 settings.py에서는 아래 속성이 모두 존재하지만, GitHub에 app.py만
+# 먼저 올라간 경우에도 기본값으로 계속 실행할 수 있다.
+PUBLIC_MODE = bool(getattr(SETTINGS, "public_mode", True))
+SHOW_TECH_DETAILS = bool(
+    getattr(
+        SETTINGS,
+        "technical_details_visible",
+        getattr(SETTINGS, "show_tech_details", False),
+    )
+)
+SHOW_ANSWER_SOURCES = bool(getattr(SETTINGS, "show_answer_sources", True))
+
 ASSETS_DIR = SETTINGS.root_dir / "assets"
 
 
@@ -102,7 +117,7 @@ def load_services() -> tuple[
                 if settings.show_debug_errors
                 else (
                     "일부 검색 기능을 준비하지 못했지만 기본 검색으로 계속 이용할 수 있어요."
-                    if settings.public_mode
+                    if bool(getattr(settings, "public_mode", True))
                     else "자동 RAG 인덱스 생성에 실패해 키워드 검색으로 동작합니다."
                 )
             )
@@ -487,7 +502,7 @@ def render_sidebar() -> None:
 
         st.divider()
 
-        if SETTINGS.technical_details_visible:
+        if SHOW_TECH_DETAILS:
             # 과제 발표나 개발 점검에서만 내부 실행 상태를 표시한다.
             st.subheader("기술 정보")
             mode_label = (
@@ -672,16 +687,16 @@ def render_chat_history() -> None:
             st.markdown(message["content"])
             render_retrieval_expander(
                 message.get("retrieval", []),
-                show_sources=SETTINGS.show_answer_sources,
-                technical_details=SETTINGS.technical_details_visible,
+                show_sources=SHOW_ANSWER_SOURCES,
+                technical_details=SHOW_TECH_DETAILS,
             )
             render_grade_expander(
                 message.get("grade"),
-                technical_details=SETTINGS.technical_details_visible,
+                technical_details=SHOW_TECH_DETAILS,
             )
             render_tool_trace(
                 message.get("tool_trace", []),
-                visible=SETTINGS.technical_details_visible,
+                visible=SHOW_TECH_DETAILS,
             )
 
             if message.get("message_type") in {"welcome", "menu"}:
@@ -777,7 +792,7 @@ def build_offline_router() -> OfflineRouter:
         rag=rag_service,
         quiz=quiz_service,
         memory=get_memory(),
-        public_mode=SETTINGS.public_mode,
+        public_mode=PUBLIC_MODE,
     )
 
 
