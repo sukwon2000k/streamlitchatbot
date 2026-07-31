@@ -1,0 +1,30 @@
+{
+  "project": "SQLD 교사 챗봇 Streamlit Cloud 배포용",
+  "date": "2026-07-31",
+  "validation": {
+    "python_compile": true,
+    "unit_tests_passed": 22,
+    "smoke_test": true,
+    "cloud_preflight": true,
+    "rag_records": 396,
+    "curriculum_topics": 30,
+    "public_questions": 190,
+    "private_answers": 190,
+    "actual_secret_files_included": false,
+    "potential_api_key_pattern_found": false
+  },
+  "cloud_changes": [
+    "Streamlit Secrets 및 환경변수 이중 지원",
+    "세션별 학습 Memory 분리",
+    "RAG 자동 재생성 옵션",
+    "관리자 비밀번호로 보호된 인덱스 재생성",
+    "세션별 LLM 호출 제한",
+    "내부 오류 상세정보 기본 비공개",
+    "RAG 원본 해시 및 완료 마커 검증"
+  ],
+  "unverified": [
+    "실제 OpenAI API 호출",
+    "실제 Streamlit Community Cloud 브라우저 배포",
+    "Cloud 재시작 후 자동 RAG 재생성 시간과 비용"
+  ]
+}

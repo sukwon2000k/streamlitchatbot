@@ -1,0 +1,561 @@
+{
+  "cert_id": "sqld",
+  "cert_name": "SQLD(SQL 개발자)",
+  "qualification_type": "국가공인 민간자격",
+  "official_source_ids": [
+    "KDATA-01"
+  ],
+  "exam_format": {
+    "type": "필기 객관식",
+    "total_questions": 50,
+    "total_points": 100,
+    "minutes": 90,
+    "pass_score": 60,
+    "subject_cutoff_rate": 0.4
+  },
+  "subjects": [
+    {
+      "subject_id": "S1",
+      "subject": "데이터 모델링의 이해",
+      "official_question_count": 10,
+      "official_points": 20,
+      "majors": [
+        {
+          "major_topic": "데이터 모델링의 이해",
+          "topics": [
+            {
+              "topic_id": "M01",
+              "topic": "데이터모델의 이해",
+              "keywords": [
+                "데이터 모델링",
+                "추상화",
+                "단순화",
+                "명확화",
+                "개념 모델",
+                "논리 모델",
+                "물리 모델",
+                "외부 스키마",
+                "개념 스키마",
+                "내부 스키마",
+                "데이터 독립성"
+              ],
+              "summary": "데이터 모델링은 현실 업무에서 관리할 대상, 규칙, 관계를 추상화하여 데이터 구조로 표현하는 작업이다. 개념·논리·물리 모델은 추상화 수준과 구현 의존성이 다르며, 좋은 모델은 업무 규칙을 명확하게 드러내면서 중복·비유연성·비일관성을 줄인다."
+            },
+            {
+              "topic_id": "M02",
+              "topic": "엔터티",
+              "keywords": [
+                "엔터티",
+                "인스턴스",
+                "유형 엔터티",
+                "개념 엔터티",
+                "사건 엔터티",
+                "기본 엔터티",
+                "중심 엔터티",
+                "행위 엔터티"
+              ],
+              "summary": "엔터티는 업무에서 독립적으로 식별하고 지속적으로 정보를 관리해야 하는 대상의 집합이다. 엔터티는 두 개 이상의 인스턴스를 가질 수 있고, 식별자와 속성을 가지며, 다른 엔터티와 업무상 관계를 맺는다."
+            },
+            {
+              "topic_id": "M03",
+              "topic": "속성",
+              "keywords": [
+                "속성",
+                "기본 속성",
+                "설계 속성",
+                "파생 속성",
+                "도메인",
+                "원자값",
+                "다중값",
+                "기본키 속성",
+                "외래키 속성"
+              ],
+              "summary": "속성은 엔터티의 인스턴스를 설명하는 더 이상 업무적으로 분리하지 않는 최소 정보 단위다. 속성은 하나의 인스턴스에 하나의 값을 갖는 것이 원칙이며, 정의된 도메인 안에서 값을 가진다."
+            },
+            {
+              "topic_id": "M04",
+              "topic": "관계",
+              "keywords": [
+                "관계",
+                "카디널리티",
+                "선택성",
+                "1대1",
+                "1대다",
+                "다대다",
+                "존재 관계",
+                "행위 관계",
+                "교차 엔터티"
+              ],
+              "summary": "관계는 두 엔터티의 인스턴스 사이에 존재하는 업무상 연관 규칙이다. 관계명, 차수, 카디널리티, 선택성으로 구체화하며, 존재 관계와 행위 관계를 구분할 수 있다."
+            },
+            {
+              "topic_id": "M05",
+              "topic": "식별자",
+              "keywords": [
+                "식별자",
+                "주식별자",
+                "보조식별자",
+                "후보키",
+                "외부식별자",
+                "복합식별자",
+                "유일성",
+                "최소성",
+                "불변성",
+                "존재성",
+                "식별 관계",
+                "비식별 관계"
+              ],
+              "summary": "식별자는 엔터티의 각 인스턴스를 유일하게 구분하는 하나 이상의 속성 집합이다. 유일성·최소성·불변성·존재성을 갖추어야 하며, 주식별자와 보조식별자, 내부·외부, 단일·복합, 본질·인조 식별자로 분류할 수 있다."
+            }
+          ]
+        },
+        {
+          "major_topic": "데이터 모델과 SQL",
+          "topics": [
+            {
+              "topic_id": "M06",
+              "topic": "정규화",
+              "keywords": [
+                "정규화",
+                "함수 종속",
+                "완전 함수 종속",
+                "부분 함수 종속",
+                "이행 함수 종속",
+                "1정규형",
+                "2정규형",
+                "3정규형",
+                "BCNF",
+                "반정규화",
+                "이상 현상"
+              ],
+              "summary": "정규화는 함수 종속을 분석해 하나의 테이블에 섞인 여러 사실을 적절히 분리하고 삽입·갱신·삭제 이상과 중복을 줄이는 과정이다. 일반적으로 1정규형은 원자값, 2정규형은 부분 함수 종속 제거, 3정규형은 이행 함수 종속 제거에 초점을 둔다."
+            },
+            {
+              "topic_id": "M07",
+              "topic": "관계와 조인의 이해",
+              "keywords": [
+                "관계",
+                "조인",
+                "기본키",
+                "외래키",
+                "내부 조인",
+                "외부 조인",
+                "카티션 곱",
+                "교차 엔터티",
+                "조인 경로"
+              ],
+              "summary": "관계형 모델의 관계는 물리 테이블에서 주로 기본키와 외래키로 구현되며, SQL 조인은 이 연결 조건을 사용해 여러 테이블의 행을 결합한다. 모델의 카디널리티와 선택성은 조인 결과의 행 수와 NULL 발생을 예측하는 기준이 된다."
+            },
+            {
+              "topic_id": "M08",
+              "topic": "모델이 표현하는 트랜잭션의 이해",
+              "keywords": [
+                "트랜잭션",
+                "업무 트랜잭션",
+                "원자성",
+                "헤더 상세",
+                "이력 엔터티",
+                "CRUD 매트릭스",
+                "상태 변경",
+                "일관성"
+              ],
+              "summary": "데이터 모델은 정적인 구조뿐 아니라 업무 트랜잭션이 어떤 엔터티를 생성·조회·변경하고 어떤 단위로 일관성을 보장해야 하는지도 드러낸다. 트랜잭션 경계와 발생 이력을 분석하면 관계, 필수 속성, 행위 엔터티를 더 정확히 설계할 수 있다."
+            },
+            {
+              "topic_id": "M09",
+              "topic": "Null 속성의 이해",
+              "keywords": [
+                "NULL",
+                "3값 논리",
+                "UNKNOWN",
+                "IS NULL",
+                "NVL",
+                "COALESCE",
+                "COUNT(*)",
+                "COUNT 열",
+                "NOT IN",
+                "빈 문자열"
+              ],
+              "summary": "NULL은 숫자 0이나 빈 문자열과 동일한 값이 아니라 값이 없거나 알 수 없음을 나타내는 표지다. NULL이 참여하는 비교는 보통 TRUE·FALSE가 아닌 UNKNOWN이 될 수 있으므로, 모델의 선택 속성과 SQL의 3값 논리를 함께 이해해야 한다."
+            },
+            {
+              "topic_id": "M10",
+              "topic": "본질식별자 vs 인조식별자",
+              "keywords": [
+                "본질식별자",
+                "자연키",
+                "인조식별자",
+                "대리키",
+                "surrogate key",
+                "natural key",
+                "UNIQUE",
+                "업무 유일성"
+              ],
+              "summary": "본질식별자(자연키)는 업무에서 본래 존재하는 속성으로 인스턴스를 식별하고, 인조식별자(대리키)는 시스템이 식별만을 위해 새로 만든 값이다. 선택은 안정성, 길이, 업무 의미, 외래키 전파, 중복 통제 요구를 함께 보고 결정한다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "S2",
+      "subject": "SQL 기본 및 활용",
+      "official_question_count": 40,
+      "official_points": 80,
+      "majors": [
+        {
+          "major_topic": "SQL 기본",
+          "topics": [
+            {
+              "topic_id": "Q01",
+              "topic": "관계형 데이터베이스 개요",
+              "keywords": [
+                "관계형 데이터베이스",
+                "릴레이션",
+                "테이블",
+                "행",
+                "열",
+                "후보키",
+                "기본키",
+                "외래키",
+                "참조 무결성",
+                "관계 대수",
+                "선언형 언어"
+              ],
+              "summary": "관계형 데이터베이스는 데이터를 행과 열로 구성된 릴레이션에 저장하고 키와 무결성 제약으로 관계와 업무 규칙을 표현한다. SQL은 데이터 정의, 조회·조작, 트랜잭션 제어, 권한 제어를 수행하는 선언형 언어다."
+            },
+            {
+              "topic_id": "Q02",
+              "topic": "SELECT 문",
+              "keywords": [
+                "SELECT",
+                "FROM",
+                "DISTINCT",
+                "별칭",
+                "산술식",
+                "논리적 처리 순서",
+                "와일드카드",
+                "리터럴"
+              ],
+              "summary": "SELECT 문은 FROM에서 행 집합을 만들고 WHERE로 행을 거른 뒤 GROUP BY·HAVING, SELECT, DISTINCT, ORDER BY 등의 논리적 단계를 거쳐 결과를 만든다. 별칭, 산술식, DISTINCT, 와일드카드 사용과 논리적 처리 순서를 함께 이해해야 한다."
+            },
+            {
+              "topic_id": "Q03",
+              "topic": "함수",
+              "keywords": [
+                "단일행 함수",
+                "문자 함수",
+                "숫자 함수",
+                "날짜 함수",
+                "형변환",
+                "TO_CHAR",
+                "TO_DATE",
+                "CAST",
+                "NVL",
+                "COALESCE",
+                "CASE",
+                "ROUND",
+                "TRUNC"
+              ],
+              "summary": "SQL 함수는 행마다 값을 변환하는 단일행 함수와 여러 행을 요약하는 집계 함수로 나뉜다. 문자·숫자·날짜·변환·NULL 처리·조건 함수의 반환값, 암시적 형변환, DBMS별 차이를 구분해야 한다."
+            },
+            {
+              "topic_id": "Q04",
+              "topic": "WHERE 절",
+              "keywords": [
+                "WHERE",
+                "비교 연산자",
+                "BETWEEN",
+                "IN",
+                "NOT IN",
+                "LIKE",
+                "IS NULL",
+                "AND",
+                "OR",
+                "NOT",
+                "연산 우선순위",
+                "3값 논리"
+              ],
+              "summary": "WHERE 절은 FROM이 만든 각 행에 조건을 적용해 TRUE인 행만 남긴다. 비교·논리·범위·목록·패턴·NULL 연산자와 AND·OR·NOT 우선순위, 3값 논리를 정확히 적용해야 한다."
+            },
+            {
+              "topic_id": "Q05",
+              "topic": "GROUP BY, HAVING 절",
+              "keywords": [
+                "GROUP BY",
+                "HAVING",
+                "그룹",
+                "집계",
+                "WHERE",
+                "그룹 키",
+                "행 필터",
+                "그룹 필터"
+              ],
+              "summary": "GROUP BY는 행을 지정한 키별 그룹으로 묶고 집계 함수가 각 그룹을 요약하게 한다. WHERE는 그룹화 전 행을, HAVING은 그룹화 후 그룹을 필터링한다. 비집계 SELECT 표현식과 그룹 기준의 호환성을 확인해야 한다."
+            },
+            {
+              "topic_id": "Q06",
+              "topic": "ORDER BY 절",
+              "keywords": [
+                "ORDER BY",
+                "ASC",
+                "DESC",
+                "NULLS FIRST",
+                "NULLS LAST",
+                "정렬 키",
+                "동률",
+                "페이징"
+              ],
+              "summary": "ORDER BY는 최종 결과 집합의 표시 순서를 정한다. 여러 정렬 키를 왼쪽부터 적용하며 ASC·DESC, NULL 배치, 별칭·열 위치 사용, 문자·숫자·날짜 자료형의 정렬 규칙을 구분한다."
+            },
+            {
+              "topic_id": "Q07",
+              "topic": "조인",
+              "keywords": [
+                "조인",
+                "등가 조인",
+                "비등가 조인",
+                "내부 조인",
+                "외부 조인",
+                "교차 조인",
+                "카티션 곱",
+                "자기 조인",
+                "카디널리티"
+              ],
+              "summary": "조인은 둘 이상의 행 집합을 조건에 따라 결합한다. 등가·비등가, 내부·외부·교차 조인을 구분하고, 조인 조건의 선택도와 관계 카디널리티로 결과 행 수와 중복을 예측한다."
+            },
+            {
+              "topic_id": "Q08",
+              "topic": "표준 조인",
+              "keywords": [
+                "ANSI JOIN",
+                "ON",
+                "USING",
+                "NATURAL JOIN",
+                "LEFT JOIN",
+                "RIGHT JOIN",
+                "FULL OUTER JOIN",
+                "조건 위치"
+              ],
+              "summary": "ANSI 표준 조인 구문은 JOIN 종류와 ON·USING 조건을 FROM 절에 명시해 테이블 연결 규칙과 일반 필터를 분리한다. NATURAL JOIN, USING, ON의 열 노출과 이름 충돌, OUTER JOIN 필터 위치를 구분해야 한다."
+            }
+          ]
+        },
+        {
+          "major_topic": "SQL 활용",
+          "topics": [
+            {
+              "topic_id": "Q09",
+              "topic": "서브쿼리",
+              "keywords": [
+                "서브쿼리",
+                "단일행 서브쿼리",
+                "다중행 서브쿼리",
+                "스칼라 서브쿼리",
+                "상관 서브쿼리",
+                "IN",
+                "EXISTS",
+                "ANY",
+                "ALL",
+                "인라인 뷰",
+                "CTE"
+              ],
+              "summary": "서브쿼리는 다른 SQL 안에 포함된 질의다. 반환 행·열 수와 상관 여부에 따라 단일행, 다중행, 다중열, 스칼라, 상관 서브쿼리로 구분하며 비교 연산자·IN·ANY·ALL·EXISTS와 적절히 조합한다."
+            },
+            {
+              "topic_id": "Q10",
+              "topic": "집합 연산자",
+              "keywords": [
+                "집합 연산자",
+                "UNION",
+                "UNION ALL",
+                "INTERSECT",
+                "MINUS",
+                "EXCEPT",
+                "중복 제거",
+                "대응 열"
+              ],
+              "summary": "집합 연산자는 두 SELECT 결과를 세로로 결합하거나 공통·차이 행을 구한다. 대응 열 수와 호환 자료형이 맞아야 하며 UNION·INTERSECT·MINUS 또는 EXCEPT는 중복을 제거하고 UNION ALL은 중복을 보존한다."
+            },
+            {
+              "topic_id": "Q11",
+              "topic": "그룹 함수",
+              "keywords": [
+                "그룹 함수",
+                "집계 함수",
+                "COUNT",
+                "SUM",
+                "AVG",
+                "MIN",
+                "MAX",
+                "ROLLUP",
+                "CUBE",
+                "GROUPING SETS",
+                "GROUPING"
+              ],
+              "summary": "그룹 함수는 여러 행을 하나의 요약값으로 계산한다. COUNT·SUM·AVG·MIN·MAX의 NULL 처리와 ROLLUP·CUBE·GROUPING SETS가 만드는 소계 조합, GROUPING 함수로 생성 NULL과 실제 NULL을 구별하는 방법을 이해해야 한다."
+            },
+            {
+              "topic_id": "Q12",
+              "topic": "윈도우 함수",
+              "keywords": [
+                "윈도우 함수",
+                "분석 함수",
+                "OVER",
+                "PARTITION BY",
+                "window ORDER BY",
+                "ROWS",
+                "RANGE",
+                "ROW_NUMBER",
+                "RANK",
+                "DENSE_RANK",
+                "LAG",
+                "LEAD",
+                "누계"
+              ],
+              "summary": "윈도우 함수는 행을 그룹으로 축약하지 않고 각 행을 유지한 채 관련 행 집합의 순위·누계·이동값을 계산한다. OVER 절의 PARTITION BY, ORDER BY, 프레임과 ROW_NUMBER·RANK·DENSE_RANK·LAG·LEAD를 구분한다."
+            },
+            {
+              "topic_id": "Q13",
+              "topic": "Top N 쿼리",
+              "keywords": [
+                "Top N",
+                "ROWNUM",
+                "ROW_NUMBER",
+                "FETCH FIRST",
+                "OFFSET",
+                "WITH TIES",
+                "인라인 뷰",
+                "그룹별 Top N"
+              ],
+              "summary": "Top N 쿼리는 정렬 기준상 앞선 일부 행을 선택한다. 전체 상위 N과 그룹별 상위 N을 구분하고 Oracle ROWNUM의 부여 시점, ROW_NUMBER 서브쿼리, 표준 OFFSET/FETCH 문법과 동률 처리 방식을 이해해야 한다."
+            },
+            {
+              "topic_id": "Q14",
+              "topic": "계층형 질의와 셀프 조인",
+              "keywords": [
+                "계층형 질의",
+                "셀프 조인",
+                "START WITH",
+                "CONNECT BY",
+                "PRIOR",
+                "LEVEL",
+                "ORDER SIBLINGS BY",
+                "NOCYCLE",
+                "재귀 CTE",
+                "관리자"
+              ],
+              "summary": "계층형 질의는 부모·자식 형태의 재귀 관계를 따라 트리 구조를 탐색한다. Oracle의 START WITH·CONNECT BY·PRIOR·LEVEL과 셀프 조인, 재귀 CTE의 기준·재귀 부분, 순환 방지를 구분한다."
+            },
+            {
+              "topic_id": "Q15",
+              "topic": "PIVOT 절과 UNPIVOT 절",
+              "keywords": [
+                "PIVOT",
+                "UNPIVOT",
+                "행 열 변환",
+                "조건부 집계",
+                "IN 목록",
+                "INCLUDE NULLS",
+                "암묵적 그룹"
+              ],
+              "summary": "PIVOT은 행에 있는 범주 값을 열로 펼치면서 집계하고, UNPIVOT은 여러 열을 행의 범주·값 쌍으로 되돌린다. 암묵적 그룹 기준, 지정하지 않은 범주, NULL 포함 여부와 조건부 집계 대안을 이해해야 한다."
+            },
+            {
+              "topic_id": "Q16",
+              "topic": "정규 표현식",
+              "keywords": [
+                "정규 표현식",
+                "REGEXP_LIKE",
+                "REGEXP_SUBSTR",
+                "REGEXP_REPLACE",
+                "앵커",
+                "문자 클래스",
+                "수량자",
+                "패턴",
+                "LIKE"
+              ],
+              "summary": "정규 표현식은 문자열의 패턴을 기술한다. 문자 클래스, 수량자, 앵커, 그룹, 대안과 Oracle의 REGEXP_LIKE·REGEXP_SUBSTR·REGEXP_REPLACE·REGEXP_INSTR 등을 사용해 검증·추출·치환한다."
+            }
+          ]
+        },
+        {
+          "major_topic": "관리 구문",
+          "topics": [
+            {
+              "topic_id": "Q17",
+              "topic": "DML",
+              "keywords": [
+                "DML",
+                "INSERT",
+                "UPDATE",
+                "DELETE",
+                "MERGE",
+                "INSERT SELECT",
+                "영향 행",
+                "WHERE 누락",
+                "제약조건"
+              ],
+              "summary": "DML은 테이블의 행을 조회·삽입·수정·삭제한다. INSERT·UPDATE·DELETE·MERGE의 대상 행 선택, 제약조건, 서브쿼리, 트랜잭션과 영향을 구분하고 WHERE 누락 위험을 관리해야 한다."
+            },
+            {
+              "topic_id": "Q18",
+              "topic": "TCL",
+              "keywords": [
+                "TCL",
+                "트랜잭션",
+                "COMMIT",
+                "ROLLBACK",
+                "SAVEPOINT",
+                "ACID",
+                "원자성",
+                "일관성",
+                "격리성",
+                "지속성",
+                "자동커밋"
+              ],
+              "summary": "TCL은 트랜잭션의 변경을 확정하거나 취소하고 중간 지점을 관리한다. COMMIT, ROLLBACK, SAVEPOINT의 범위와 원자성·일관성·격리성·지속성, 잠금과 읽기 일관성을 이해해야 한다."
+            },
+            {
+              "topic_id": "Q19",
+              "topic": "DDL",
+              "keywords": [
+                "DDL",
+                "CREATE",
+                "ALTER",
+                "DROP",
+                "TRUNCATE",
+                "RENAME",
+                "DEFAULT",
+                "PRIMARY KEY",
+                "UNIQUE",
+                "FOREIGN KEY",
+                "CHECK",
+                "NOT NULL"
+              ],
+              "summary": "DDL은 테이블·뷰·인덱스·스키마 객체의 구조를 생성·변경·삭제한다. CREATE·ALTER·DROP·TRUNCATE·RENAME과 자료형·DEFAULT·제약조건, DML과의 트랜잭션 차이를 구분한다."
+            },
+            {
+              "topic_id": "Q20",
+              "topic": "DCL",
+              "keywords": [
+                "DCL",
+                "GRANT",
+                "REVOKE",
+                "객체 권한",
+                "시스템 권한",
+                "역할",
+                "ROLE",
+                "WITH GRANT OPTION",
+                "PUBLIC",
+                "최소 권한"
+              ],
+              "summary": "DCL은 데이터베이스 객체와 시스템 기능에 대한 권한을 부여·회수한다. GRANT·REVOKE, 객체 권한·시스템 권한, 역할, WITH GRANT OPTION과 권한 전파·회수의 DBMS 차이를 이해해야 한다."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-07-21"
+}

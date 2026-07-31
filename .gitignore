@@ -1,0 +1,22 @@
+# API 키와 로컬 Secret
+.env
+.streamlit/secrets.toml
+
+# Python 환경·캐시
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# 실행 중 생성되는 파일
+vector_db/chroma_sqld/
+runtime/*.json
+runtime/sessions/
+
+# 운영체제·IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

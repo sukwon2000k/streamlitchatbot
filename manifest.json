@@ -1,0 +1,261 @@
+{
+  "project": "SQLD_교사챗봇_StreamlitCloud_배포용",
+  "file_count": 51,
+  "files": [
+    {
+      "path": ".env.example",
+      "size": 927,
+      "sha256": "ad1a79268faa1f251b894cfa24174f3cc8032bbd0259e9345ee76e3c9a88080f"
+    },
+    {
+      "path": ".gitignore",
+      "size": 292,
+      "sha256": "6686bdb085dc834c0dfa305322798ad4e0a6149573107e970b660ca5cffc4a1f"
+    },
+    {
+      "path": ".streamlit/config.toml",
+      "size": 161,
+      "sha256": "e39fd5cbac01c6009448b9d4da666a161244240433e2b49f982f08e5506f6ed0"
+    },
+    {
+      "path": ".streamlit/secrets.toml.example",
+      "size": 955,
+      "sha256": "f5e8ff1e31671cf885498a5bfd032388cfba55fa8d8c5ca2d5abc296e08a1682"
+    },
+    {
+      "path": "README.md",
+      "size": 6011,
+      "sha256": "7c8a55973666c57b833ade521ffa90da970c603d84ad58eba53493fe75168035"
+    },
+    {
+      "path": "STREAMLIT_CLOUD_배포가이드.md",
+      "size": 6036,
+      "sha256": "b5652a0bf22a69009fa28e01321d550f2b197a817e347af3e08709f4593279cd"
+    },
+    {
+      "path": "VERSION.txt",
+      "size": 61,
+      "sha256": "e8e1ef3fe3ead565a7792c70d4ade2dc3e794b840932e6033a30e91a094809ab"
+    },
+    {
+      "path": "app.py",
+      "size": 37107,
+      "sha256": "88bb8b3b1d6a9451f6836660f62532612b33fdb2ef7dcb2a0d399bafb4af689d"
+    },
+    {
+      "path": "assets/README.txt",
+      "size": 275,
+      "sha256": "d2f60454c0a89566cb1ee0e7e644593c7c7e645b5c34131c63e6c20b4059ffc9"
+    },
+    {
+      "path": "data/curriculum/sqld_curriculum.json",
+      "size": 23073,
+      "sha256": "5afdffe4674a8cef2a29deed9f6f6fa9c86a8cad40f0355f389744b2cfbaaab2"
+    },
+    {
+      "path": "data/quiz/sqld_question_bank_prompt.jsonl",
+      "size": 312003,
+      "sha256": "f777cfeed6fe5316a02cf4ac0c0af7bbe940810005c015c5a3a35f3b81ed84e4"
+    },
+    {
+      "path": "data/rag/sqld_all_public_rag.jsonl",
+      "size": 742860,
+      "sha256": "5d0062e479b73f30c24c578ab7a4cb8627f74f2bcbf3b68aeaca4a37ca0ded50"
+    },
+    {
+      "path": "docs/01_프로젝트_구조와_작동방식.md",
+      "size": 5141,
+      "sha256": "332cc20cb4d7ba1ddf6287127f49508d1dd875019f2851ad813cc6639e8a8de7"
+    },
+    {
+      "path": "docs/02_Prompt_설계.md",
+      "size": 4131,
+      "sha256": "b641ff4e5e6c4f7a6ca576be9a5eb580fac268870e1af33fc5b5bf4ea58a7b39"
+    },
+    {
+      "path": "docs/03_과제_요구사항_대응표.md",
+      "size": 1654,
+      "sha256": "357473608af32226d2c7abbaf8d34024cd5d34e8efb398daf8178fa744c46fc3"
+    },
+    {
+      "path": "docs/04_시연_순서.md",
+      "size": 1565,
+      "sha256": "6b46715c9eec9b5addcf34b6f9ba04fec21c0bf2faa16fb4cd2d8fafc864bd5f"
+    },
+    {
+      "path": "docs/05_한계와_개선사항.md",
+      "size": 2169,
+      "sha256": "cb1749261522337e3d4ad9666a5dd26a26aa38908b8086764d2f000ccec01f26"
+    },
+    {
+      "path": "docs/06_검증_결과.md",
+      "size": 1157,
+      "sha256": "b765f3f4165f7d03dd911f50509f9291751b8e8529b31bc70370fb9b146447c5"
+    },
+    {
+      "path": "docs/07_LangChain_구성_설명.md",
+      "size": 3485,
+      "sha256": "1469341f09031f6018833495db4f7320d825275b13bcb61e68595558a2c1b254"
+    },
+    {
+      "path": "docs/08_실행화면_캡처가이드.md",
+      "size": 1781,
+      "sha256": "955e7842b418f8679d685a84cff6d0d01ec41e43b79e3b0202290c6d950c776a"
+    },
+    {
+      "path": "docs/source_catalog.csv",
+      "size": 7273,
+      "sha256": "cec1434bf2a733308bdd05e7052df1fc543ee3a61f6d5f973117bec9c781d82f"
+    },
+    {
+      "path": "docs/원자료_저작권_및_갱신정책.md",
+      "size": 2513,
+      "sha256": "90d694186e366ac665b508c9a23ee60f940ad37dd9f8081fa01e855ec33cc6c2"
+    },
+    {
+      "path": "private/sqld_question_bank_private.jsonl",
+      "size": 401322,
+      "sha256": "9373a3b7d67c8d624b96ae592744f7ac4016cd56152ed5d7dd7e6decc4d6c4b3"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 400,
+      "sha256": "04606e9d42ccf50d6f0126da916fe7a8b5b2a5ed9b5fe4d93813628a96e7d24d"
+    },
+    {
+      "path": "run_linux_mac.sh",
+      "size": 79,
+      "sha256": "af381116b38638fe1422d891beb9117b702a590bca54b6d0febc9ecc1294de1c"
+    },
+    {
+      "path": "run_windows.bat",
+      "size": 59,
+      "sha256": "32066d293ceaff09ef4ebe5d4e19e65b06fa41365943747fb737ec85d80d48e3"
+    },
+    {
+      "path": "runtime/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "screenshots/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "screenshots/README_캡처목록.txt",
+      "size": 200,
+      "sha256": "7a2a8b22d17b783c12ab202561aaaafaab15f146e8bfd2beb4a316503114162a"
+    },
+    {
+      "path": "scripts/cloud_preflight.py",
+      "size": 2054,
+      "sha256": "7cef16f4c8663a0ebc930f04521937d596cafeaa853e912fd0f9f5949fcdd703"
+    },
+    {
+      "path": "scripts/ingest_chroma.py",
+      "size": 1033,
+      "sha256": "8fc780f730dd4e02d5ccc5bcfc45b51106c920e2af92094676ea03a1db6f8dfd"
+    },
+    {
+      "path": "scripts/setup_check.py",
+      "size": 2149,
+      "sha256": "93c5d27f7654f065739d142aed1a7d1a88375239b0435be5d8308b83a4b1269f"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "size": 3308,
+      "sha256": "98f401dec3e83e2d746aafaad489eb5b6edfa107b2e3a508a859576aec7a858a"
+    },
+    {
+      "path": "src/__init__.py",
+      "size": 60,
+      "sha256": "b9551998b269f64b83c78e65a85b90ac2c95c572b1029ed8d8f8728f9b3218ee"
+    },
+    {
+      "path": "src/agent_service.py",
+      "size": 19432,
+      "sha256": "d2416c9911f99f925b689440cd483b19905edf2b53921b500b61b63357d82873"
+    },
+    {
+      "path": "src/cat_mode.py",
+      "size": 3524,
+      "sha256": "c1f537f65efc8302542e75b9425b066dae5c308ae53e17df1b367bf1910684ba"
+    },
+    {
+      "path": "src/curriculum_service.py",
+      "size": 3113,
+      "sha256": "b32502216a69dacc58e28d4723571e0923cdcb9b066386fc43339b19e5724a68"
+    },
+    {
+      "path": "src/memory_service.py",
+      "size": 14632,
+      "sha256": "fc2bf175c895377387fa70610869418932a9a6bf1e88d27f523b860f01188b9b"
+    },
+    {
+      "path": "src/offline_router.py",
+      "size": 14429,
+      "sha256": "a1857ab88a77b9a9d381c52929967b7b2913e879b84ebf3d98d68e40822b44de"
+    },
+    {
+      "path": "src/quiz_service.py",
+      "size": 15733,
+      "sha256": "edcac531d1fc5a5a503b44b32b2c758a88c95b455a88bf5d01063521230e6559"
+    },
+    {
+      "path": "src/rag_service.py",
+      "size": 18002,
+      "sha256": "b5918bf4af97790253a44bada3b8134b5f156c3870a0c91f14388414354e3150"
+    },
+    {
+      "path": "src/settings.py",
+      "size": 10758,
+      "sha256": "33ded52f2348c02caab7e5a9afde93adf1c4d9bb5bef95cddf147e871880f3a5"
+    },
+    {
+      "path": "src/ui.py",
+      "size": 23586,
+      "sha256": "cb737c6b685a7a7566d4d11477b7163d2db25dfdefdb585b9c27d7bb323f5f8e"
+    },
+    {
+      "path": "tests/test_cat_mode.py",
+      "size": 1386,
+      "sha256": "903466a677498e55e5a5b832dcb5f60bacc3515b64221507b0c16f9a7a40ef6e"
+    },
+    {
+      "path": "tests/test_cloud_deployment.py",
+      "size": 2560,
+      "sha256": "754799b57f443c1fac1ded41430072ac49ddf83ef97065466664628531b08b7c"
+    },
+    {
+      "path": "tests/test_core.py",
+      "size": 6286,
+      "sha256": "35b81a12ec2d3ae79a63f89175f3d8d389791a464530689b66a4979cf38fa29a"
+    },
+    {
+      "path": "tests/test_streaming.py",
+      "size": 2402,
+      "sha256": "eeb4de388b7746872937abad22401010a6b9000bd3179b24c2ea84e9284c505e"
+    },
+    {
+      "path": "tests/test_ui_source.py",
+      "size": 1722,
+      "sha256": "2641e37b981260c0822224c85a3b8124f236633f7bba3db25fef0f368fdbd3be"
+    },
+    {
+      "path": "vector_db/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "검증결과_StreamlitCloud.json",
+      "size": 950,
+      "sha256": "54ce9abe8ff8f6eb2f0b6841a192efe4feb9acb99d7bc1814a583f59607ace16"
+    },
+    {
+      "path": "변경사항_StreamlitCloud.md",
+      "size": 1210,
+      "sha256": "c6432e4bd3141c4d52ec903238902e37fc63bcbaa01be76ca9e4c87b4bf5977f"
+    }
+  ]
+}

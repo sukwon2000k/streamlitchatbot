@@ -1,0 +1,12 @@
+# Streamlit Community Cloud는 이 파일을 읽어 Python 패키지를 설치합니다.
+# 2.0 계열의 파괴적 변경을 피하도록 주요 라이브러리에 상한을 둡니다.
+streamlit>=1.48,<2
+python-dotenv>=1.0,<2
+langchain>=1.0,<2
+langchain-core>=1.0,<2
+langchain-openai>=1.0,<2
+langchain-chroma>=1.0,<2
+langchain-text-splitters>=1.0,<2
+langgraph>=1.0,<2
+chromadb>=1.0,<2
+openai>=1.0,<3
