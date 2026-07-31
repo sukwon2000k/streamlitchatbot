@@ -29,11 +29,13 @@ class OfflineRouter:
         rag: RAGService,
         quiz: QuizService,
         memory: LearningMemory,
+        public_mode: bool = False,
     ) -> None:
         self.curriculum = curriculum
         self.rag = rag
         self.quiz = quiz
         self.memory = memory
+        self.public_mode = public_mode
 
     # --------------------------------------------------
     # 사용자 문장에서 문제 조건 추출
@@ -258,11 +260,18 @@ class OfflineRouter:
         results = self.rag.search(text, k=4)
         self.memory.last_retrieval = results
 
-        lines = [
-            "## 검색 자료 기반 설명",
-            "현재는 API 키가 없는 데모 모드라서 검색된 자료를 압축해 보여줍니다.",
-            "",
-        ]
+        if self.public_mode:
+            lines = [
+                "## 관련 학습자료 정리",
+                "질문과 관련된 SQLD 학습자료의 핵심 내용을 정리했어.",
+                "",
+            ]
+        else:
+            lines = [
+                "## 검색 자료 기반 설명",
+                "현재는 API 키가 없는 데모 모드라서 검색된 자료를 압축해 보여줍니다.",
+                "",
+            ]
         for result in results[:3]:
             lines.extend(
                 [
@@ -272,10 +281,11 @@ class OfflineRouter:
                 ]
             )
 
-        lines.append(
-            "OpenAI API와 Chroma를 연결하면 Agent가 이 자료를 바탕으로 "
-            "질문에 맞게 다시 구성합니다."
-        )
+        if not self.public_mode:
+            lines.append(
+                "OpenAI API와 Chroma를 연결하면 Agent가 이 자료를 바탕으로 "
+                "질문에 맞게 다시 구성합니다."
+            )
         trace = [
             {
                 "tool": "search_sqld_knowledge",
@@ -364,7 +374,11 @@ class OfflineRouter:
                 response, trace = self._explain(normalized)
 
         except (ValueError, RuntimeError, KeyError) as exc:
-            response = f"요청을 처리하지 못했습니다: {exc}"
+            response = (
+                "요청을 처리하지 못했어. 문장을 조금 더 간단하게 바꿔서 다시 입력해줘."
+                if self.public_mode
+                else f"요청을 처리하지 못했습니다: {exc}"
+            )
             trace = [
                 {
                     "tool": "offline_router",

@@ -132,6 +132,25 @@ class Settings:
         default_factory=lambda: as_bool(get_setting("SHOW_DEBUG_ERRORS", "false"))
     )
 
+    # ---------- 공개 화면 표시 설정 ----------
+    # PUBLIC_MODE=true이면 일반 사용자에게 Agent, Tool, Chroma 같은 내부 용어를
+    # 숨기고 학습 기능 중심의 문구만 표시한다.
+    public_mode: bool = field(
+        default_factory=lambda: as_bool(get_setting("PUBLIC_MODE", "true"), True)
+    )
+    # 과제 시연이나 개발 점검 때만 true로 바꾸면 Tool 호출 기록, 검색 방식,
+    # record_id 같은 기술 정보를 다시 확인할 수 있다.
+    show_tech_details: bool = field(
+        default_factory=lambda: as_bool(get_setting("SHOW_TECH_DETAILS", "false"))
+    )
+    # 공개 화면에서도 사용자가 답변의 기반이 된 관련 단원을 확인할 수 있도록
+    # 간단한 '답변 근거 보기' 영역은 기본적으로 유지한다.
+    show_answer_sources: bool = field(
+        default_factory=lambda: as_bool(
+            get_setting("SHOW_ANSWER_SOURCES", "true"), True
+        )
+    )
+
     # RAG 인덱스는 Cloud 재시작 시 사라질 수 있어 자동 생성 옵션을 제공한다.
     auto_build_rag_index: bool = field(
         default_factory=lambda: as_bool(get_setting("AUTO_BUILD_RAG_INDEX", "false"))
@@ -193,6 +212,12 @@ class Settings:
         """관리자 기능이 켜져 있고 비밀번호도 설정됐는지 확인한다."""
 
         return self.enable_admin_tools and bool(self.admin_password)
+
+    @property
+    def technical_details_visible(self) -> bool:
+        """화면에 개발·과제 확인용 기술 정보를 표시할지 반환한다."""
+
+        return self.show_tech_details
 
     def progress_path_for(self, session_id: str) -> Path:
         """접속 세션별 학습기록 경로를 반환한다.

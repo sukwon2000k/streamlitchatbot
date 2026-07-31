@@ -54,6 +54,9 @@ def main() -> None:
             "admin_tools_available": settings.admin_tools_available,
             "max_llm_calls_per_session": settings.max_llm_calls_per_session,
             "show_debug_errors": settings.show_debug_errors,
+            "public_mode": settings.public_mode,
+            "show_tech_details": settings.show_tech_details,
+            "show_answer_sources": settings.show_answer_sources,
         },
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))

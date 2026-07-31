@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "rag_records": 396,
+  "questions_public": 190,
+  "questions_private": 190,
+  "curriculum_topics": 30,
+  "local_retrieval_top": [
+    "SQLD-G-040",
+    "SQLD-K-M06-03",
+    "SQLD-W-M06-01",
+    "SQLD-K-M06-01"
+  ]
+}

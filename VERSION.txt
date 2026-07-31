@@ -1,2 +1,1 @@
-Streamlit Cloud Deployment Edition 1.0
-기준일: 2026-07-31
+SQLD Teacher Chatbot - Streamlit Cloud Public View v1.0

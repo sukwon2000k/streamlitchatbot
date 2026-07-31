@@ -1,11 +1,11 @@
 {
-  "project": "SQLD_교사챗봇_StreamlitCloud_배포용",
-  "file_count": 51,
+  "project": "SQLD_교사챗봇_StreamlitCloud_지인공개용",
+  "file_count": 59,
   "files": [
     {
       "path": ".env.example",
-      "size": 927,
-      "sha256": "ad1a79268faa1f251b894cfa24174f3cc8032bbd0259e9345ee76e3c9a88080f"
+      "size": 1080,
+      "sha256": "18ab93932e0e2a7121c6a21d89119c1938668a72da4f84eb610b0bc3ef9bc1c3"
     },
     {
       "path": ".gitignore",
@@ -19,28 +19,28 @@
     },
     {
       "path": ".streamlit/secrets.toml.example",
-      "size": 955,
-      "sha256": "f5e8ff1e31671cf885498a5bfd032388cfba55fa8d8c5ca2d5abc296e08a1682"
+      "size": 1064,
+      "sha256": "bec2fc868cc2ee6c207d6d3d65f28817bafa5c4d4b9f92f4ee94e4670ecb6695"
     },
     {
       "path": "README.md",
-      "size": 6011,
-      "sha256": "7c8a55973666c57b833ade521ffa90da970c603d84ad58eba53493fe75168035"
+      "size": 7282,
+      "sha256": "ae2a3e9742de891775f1aa460ab1c47bb81742de98d595493a8a7c703bb5204a"
     },
     {
       "path": "STREAMLIT_CLOUD_배포가이드.md",
-      "size": 6036,
-      "sha256": "b5652a0bf22a69009fa28e01321d550f2b197a817e347af3e08709f4593279cd"
+      "size": 6873,
+      "sha256": "167838ca69fb120ff4f56f698efbf2e6818f686055d0533d9172717925eccb6b"
     },
     {
       "path": "VERSION.txt",
-      "size": 61,
-      "sha256": "e8e1ef3fe3ead565a7792c70d4ade2dc3e794b840932e6033a30e91a094809ab"
+      "size": 56,
+      "sha256": "cc3e97723276cc41038d713c051b4ce64d671a4a3003805d9689091ca5eb4552"
     },
     {
       "path": "app.py",
-      "size": 37107,
-      "sha256": "88bb8b3b1d6a9451f6836660f62532612b33fdb2ef7dcb2a0d399bafb4af689d"
+      "size": 38574,
+      "sha256": "f85130330a92b769d87cc12e5ba7a9aae0d5a369194ae3171429a962ff5ceb47"
     },
     {
       "path": "assets/README.txt",
@@ -103,9 +103,34 @@
       "sha256": "955e7842b418f8679d685a84cff6d0d01ec41e43b79e3b0202290c6d950c776a"
     },
     {
+      "path": "docs/09_지인공개용_화면설정.md",
+      "size": 1118,
+      "sha256": "bc30cf182fd9fafdbe735218924eb81a9a84e77f17b883cefbb78940c12b7a42"
+    },
+    {
+      "path": "docs/10_지인공개용_검증결과.md",
+      "size": 1043,
+      "sha256": "70d676b47bc3bdeee2c50fbe5e3abb8bb42be68864afe0df1a048e090a526d2c"
+    },
+    {
+      "path": "docs/cloud_preflight_output_지인공개용.json",
+      "size": 921,
+      "sha256": "aa06ae5dcbd3c582f71cf51ec5b62ef9f8d62addfcf1406700e1c0786b6538a6"
+    },
+    {
+      "path": "docs/smoke_test_output_지인공개용.json",
+      "size": 234,
+      "sha256": "76be16484ba5c133f67ac310d9479e76df44937d6e1c2716491f811bc05cc994"
+    },
+    {
       "path": "docs/source_catalog.csv",
       "size": 7273,
       "sha256": "cec1434bf2a733308bdd05e7052df1fc543ee3a61f6d5f973117bec9c781d82f"
+    },
+    {
+      "path": "docs/unit_test_output_지인공개용.txt",
+      "size": 3194,
+      "sha256": "969ab816c122b5cba4c0d8ecbd7dce787986132ce0714ab5a152fe424fe813b3"
     },
     {
       "path": "docs/원자료_저작권_및_갱신정책.md",
@@ -149,8 +174,8 @@
     },
     {
       "path": "scripts/cloud_preflight.py",
-      "size": 2054,
-      "sha256": "7cef16f4c8663a0ebc930f04521937d596cafeaa853e912fd0f9f5949fcdd703"
+      "size": 2229,
+      "sha256": "aa62b2b0ab62b42f4c9be2e8e55bddebd14f4efb1f6bec96764d8cb8e41d5c47"
     },
     {
       "path": "scripts/ingest_chroma.py",
@@ -174,8 +199,8 @@
     },
     {
       "path": "src/agent_service.py",
-      "size": 19432,
-      "sha256": "d2416c9911f99f925b689440cd483b19905edf2b53921b500b61b63357d82873"
+      "size": 20225,
+      "sha256": "c2767caec5ff7b706c0d4951024a74c9f16e36eba53f7474266b3fc8be4c0fc5"
     },
     {
       "path": "src/cat_mode.py",
@@ -194,8 +219,8 @@
     },
     {
       "path": "src/offline_router.py",
-      "size": 14429,
-      "sha256": "a1857ab88a77b9a9d381c52929967b7b2913e879b84ebf3d98d68e40822b44de"
+      "size": 15001,
+      "sha256": "157b36e7ae78456544e424e963e8e32a677883a4bb049adc1586f34776cdd38d"
     },
     {
       "path": "src/quiz_service.py",
@@ -209,13 +234,13 @@
     },
     {
       "path": "src/settings.py",
-      "size": 10758,
-      "sha256": "33ded52f2348c02caab7e5a9afde93adf1c4d9bb5bef95cddf147e871880f3a5"
+      "size": 11928,
+      "sha256": "87046d91bf7a90ab7452696ad6d5d9fe7784f0337786fbf7ed09aacded132019"
     },
     {
       "path": "src/ui.py",
-      "size": 23586,
-      "sha256": "cb737c6b685a7a7566d4d11477b7163d2db25dfdefdb585b9c27d7bb323f5f8e"
+      "size": 25041,
+      "sha256": "c8ff6fbc437bf47f4ceef717136b5017b8d4ee9117d2d0ecfd9cc4a3f1a43841"
     },
     {
       "path": "tests/test_cat_mode.py",
@@ -231,6 +256,11 @@
       "path": "tests/test_core.py",
       "size": 6286,
       "sha256": "35b81a12ec2d3ae79a63f89175f3d8d389791a464530689b66a4979cf38fa29a"
+    },
+    {
+      "path": "tests/test_public_view.py",
+      "size": 1987,
+      "sha256": "5b3f1e086f20c19c580f3110ee7de14ff6d94987cf6bdfb272e03c7e4917015f"
     },
     {
       "path": "tests/test_streaming.py",
@@ -249,13 +279,23 @@
     },
     {
       "path": "검증결과_StreamlitCloud.json",
-      "size": 950,
-      "sha256": "54ce9abe8ff8f6eb2f0b6841a192efe4feb9acb99d7bc1814a583f59607ace16"
+      "size": 1059,
+      "sha256": "4f612334333be174c603529a27ae2c650b905ed6376976c503569de711fdb223"
+    },
+    {
+      "path": "검증결과_지인공개용.json",
+      "size": 1059,
+      "sha256": "4f612334333be174c603529a27ae2c650b905ed6376976c503569de711fdb223"
     },
     {
       "path": "변경사항_StreamlitCloud.md",
       "size": 1210,
       "sha256": "c6432e4bd3141c4d52ec903238902e37fc63bcbaa01be76ca9e4c87b4bf5977f"
+    },
+    {
+      "path": "변경사항_지인공개용.md",
+      "size": 1475,
+      "sha256": "e5b7822b3bbf4cac9cf8b1a2ec4790e3435b52210eae58b614910cfd235d5d07"
     }
   ]
 }

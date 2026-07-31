@@ -1,6 +1,6 @@
 # SQLD 자격증 교사 챗봇
 
-SQLD 학습자료를 RAG로 검색하고, 조건에 맞는 연습문제를 출제하며, 라디오 선택 답안을 채점·기록하는 Streamlit 기반 교사형 챗봇이다. 이 버전은 **로컬 실행과 Streamlit Community Cloud 공개 배포를 모두 지원**하도록 정리했다.
+SQLD 학습자료를 검색하고, 조건에 맞는 연습문제를 출제하며, 라디오 선택 답안을 채점·기록하는 Streamlit 기반 교사형 챗봇이다. 이 버전은 **지인 공개용 화면**을 기본값으로 사용한다. 일반 사용자에게는 Agent·Tool·Chroma 같은 내부 구현 용어를 숨기고, 학습 기능과 간단한 답변 근거만 보여 준다.
 
 ## 주요 기능
 
@@ -11,13 +11,40 @@ SQLD 학습자료를 RAG로 검색하고, 조건에 맞는 연습문제를 출�
 - 문제별 라디오 답안 선택과 자동 저장
 - 비공개 정답 파일을 이용한 채점과 상세 해설
 - 누적 정답률과 약점 단원 Memory
-- LangChain Agent의 Tool 선택과 실행 기록
+- LangChain Agent와 Tool 연동. 실행 기록은 기술 확인 모드에서만 표시
 - 답변 스트리밍과 답변 완료 이동 버튼
 - 1~4단계 수업 모드
 - 1단계 고양이 말투 이스터에그
 - 브라우저 세션별 학습 상태 분리
 - 공개 API 비용을 줄이는 세션별 LLM 호출 제한
 - 관리자만 사용할 수 있는 RAG 강제 재생성 기능
+
+
+## 지인 공개용 화면
+
+기본 Secrets 설정은 다음과 같다.
+
+```toml
+PUBLIC_MODE = "true"
+SHOW_TECH_DETAILS = "false"
+SHOW_ANSWER_SOURCES = "true"
+```
+
+공개 화면에서는 다음처럼 표시된다.
+
+- 로딩 문구: `관련 학습자료를 살펴보고 있어요...`
+- 검색 결과: `답변 근거 보기`에서 관련 단원과 핵심 내용만 표시
+- 숨김: Agent 이름, Tool 이름, Chroma, 임베딩, record_id, source_id, 모델명
+- 숨김: `Agent / Tool 실행 기록`, RAG 레코드 수, 검색 방식
+- 유지: 개념 설명, 문제 출제, 라디오 선택, 채점, 학습 현황, 고양이 모드
+
+과제 발표 화면으로 되돌리려면 Secrets에서 다음 한 줄만 바꾼다.
+
+```toml
+SHOW_TECH_DETAILS = "true"
+```
+
+그러면 Tool 실행 기록, 검색 방식, 내부 문서 ID가 다시 표시된다.
 
 ## 빠른 로컬 실행
 
@@ -78,8 +105,14 @@ AUTO_BUILD_RAG_INDEX = "true"
 MAX_LLM_CALLS_PER_SESSION = "30"
 ENABLE_ADMIN_TOOLS = "false"
 SHOW_DEBUG_ERRORS = "false"
+PUBLIC_MODE = "true"
+SHOW_TECH_DETAILS = "false"
+SHOW_ANSWER_SOURCES = "true"
 ```
 
+- `PUBLIC_MODE`: 일반 사용자용 표현과 오류 안내 사용
+- `SHOW_TECH_DETAILS`: Agent·Tool·Chroma·내부 ID 표시 여부
+- `SHOW_ANSWER_SOURCES`: 사용자용 `답변 근거 보기` 표시 여부
 - `MULTI_USER_MODE`: 방문자별 문제·답안·점수 분리
 - `AUTO_BUILD_RAG_INDEX`: Cloud 재시작 후 Chroma가 없으면 자동 생성
 - `MAX_LLM_CALLS_PER_SESSION`: 세션별 OpenAI Agent 호출 상한

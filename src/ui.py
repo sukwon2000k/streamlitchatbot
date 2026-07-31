@@ -265,31 +265,72 @@ def render_strictness_card(level: int) -> None:
         st.markdown(card_html, unsafe_allow_html=True)
 
 
-def render_retrieval_expander(results: list[dict[str, Any]]) -> None:
-    """RAG가 검색한 문서·단원·출처 ID를 접이식 영역에 표시한다."""
+def _compact_preview(text: str, limit: int = 520) -> str:
+    """긴 검색 문서를 공개 화면에 알맞은 길이로 줄인다."""
 
-    if not results:
+    cleaned = " ".join(str(text).split())
+    if len(cleaned) <= limit:
+        return cleaned
+    return cleaned[:limit].rstrip() + "…"
+
+
+def render_retrieval_expander(
+    results: list[dict[str, Any]],
+    *,
+    show_sources: bool = True,
+    technical_details: bool = False,
+) -> None:
+    """검색 근거를 공개용 또는 기술 확인용 형식으로 표시한다.
+
+    공개 화면에서는 사용자가 이해하기 쉬운 단원명과 핵심 내용만 보여 준다.
+    과제 시연 모드에서는 검색 방식, record_id, source_id까지 표시한다.
+    """
+
+    if not results or not show_sources:
         return
-    mode = results[0].get("retrieval_mode", "unknown")
-    with st.expander(f"검색 근거 {len(results)}개 · {mode}", expanded=False):
-        for index, result in enumerate(results, start=1):
-            st.markdown(
-                f"**{index}. {result.get('section_path') or result.get('topic', '자료')}**"
-            )
-            st.write(result.get("text", ""))
-            source_ids = ", ".join(result.get("source_ids", [])) or "없음"
+
+    if technical_details:
+        mode = results[0].get("retrieval_mode", "unknown")
+        label = f"검색 근거 {len(results)}개 · {mode}"
+    else:
+        label = "📚 답변 근거 보기"
+
+    with st.expander(label, expanded=False):
+        if not technical_details:
             st.caption(
-                f"record_id={result.get('record_id', '-')} · "
-                f"DBMS={result.get('dbms', '공통')} · 출처 ID={source_ids}"
+                "답변을 만들 때 참고한 SQLD 학습 단원입니다. "
+                "자료의 핵심 내용만 간단히 표시합니다."
             )
+
+        for index, result in enumerate(results, start=1):
+            section = result.get("section_path") or result.get("topic", "SQLD 학습자료")
+            if technical_details:
+                st.markdown(f"**{index}. {section}**")
+                st.write(result.get("text", ""))
+                source_ids = ", ".join(result.get("source_ids", [])) or "없음"
+                st.caption(
+                    f"record_id={result.get('record_id', '-')} · "
+                    f"DBMS={result.get('dbms', '공통')} · 출처 ID={source_ids}"
+                )
+            else:
+                st.markdown(f"**관련 단원 {index}. {section}**")
+                st.write(_compact_preview(str(result.get("text", ""))))
+                dbms = str(result.get("dbms", "공통")).strip()
+                if dbms and dbms not in {"공통", "all", "ALL"}:
+                    st.caption(f"적용 범위: {dbms}")
+
             if index != len(results):
                 st.divider()
 
 
-def render_tool_trace(trace: list[dict[str, str]]) -> None:
-    """Agent가 호출한 Tool과 입력·출력 요약을 접이식 영역에 표시한다."""
+def render_tool_trace(
+    trace: list[dict[str, str]],
+    *,
+    visible: bool = False,
+) -> None:
+    """과제·개발 모드에서만 Agent와 Tool의 실행 기록을 표시한다."""
 
-    if not trace:
+    if not visible or not trace:
         return
     with st.expander("Agent / Tool 실행 기록", expanded=False):
         for index, item in enumerate(trace, start=1):
@@ -300,7 +341,11 @@ def render_tool_trace(trace: list[dict[str, str]]) -> None:
                 st.caption(item["output"])
 
 
-def render_grade_expander(grade: dict[str, Any] | None) -> None:
+def render_grade_expander(
+    grade: dict[str, Any] | None,
+    *,
+    technical_details: bool = False,
+) -> None:
     """문항별 정오·제출답·정답·해설을 상세 채점표로 표시한다."""
 
     if not grade:
@@ -329,7 +374,7 @@ def render_grade_expander(grade: dict[str, Any] | None) -> None:
             )
             st.write(detail.get("explanation", ""))
             refs = ", ".join(detail.get("knowledge_refs", []))
-            if refs:
+            if technical_details and refs:
                 st.caption(f"관련 지식 레코드: {refs}")
             if index != len(grade.get("details", [])):
                 st.divider()

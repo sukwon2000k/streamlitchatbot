@@ -1,0 +1,31 @@
+{
+  "project": "SQLD 교사 챗봇 Streamlit Cloud 지인 공개용",
+  "date": "2026-07-31",
+  "validation": {
+    "python_compile": true,
+    "unit_tests_passed": 26,
+    "smoke_test": true,
+    "cloud_preflight": true,
+    "rag_records": 396,
+    "curriculum_topics": 30,
+    "public_questions": 190,
+    "private_answers": 190,
+    "public_mode_default": true,
+    "technical_details_default": false,
+    "answer_sources_default": true,
+    "actual_secret_files_included": false,
+    "potential_api_key_pattern_found": false
+  },
+  "public_view_changes": [
+    "Agent·Tool·Chroma·모델명·내부 ID 기본 숨김",
+    "검색 근거를 답변 근거 보기로 단순화",
+    "관련 학습자료를 살펴보고 있어요 로딩 문구 적용",
+    "공개 채점표에서 knowledge_refs 숨김",
+    "과제 시연용 기술 상세 설정 스위치 제공"
+  ],
+  "unverified": [
+    "실제 OpenAI API 호출",
+    "실제 Streamlit Community Cloud 브라우저 렌더링",
+    "모바일·데스크톱 브라우저별 최종 화면 위치"
+  ]
+}

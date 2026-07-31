@@ -1,0 +1,32 @@
+test_agent_prompt_has_optional_cat_rules (test_cat_mode.CatModeTests.test_agent_prompt_has_optional_cat_rules) ... ok
+test_catify_preserves_code (test_cat_mode.CatModeTests.test_catify_preserves_code) ... ok
+test_trigger_and_disable_commands (test_cat_mode.CatModeTests.test_trigger_and_disable_commands) ... ok
+test_llm_session_limit (test_cloud_deployment.CloudDeploymentTests.test_llm_session_limit) ... ok
+test_multi_user_progress_paths_are_isolated (test_cloud_deployment.CloudDeploymentTests.test_multi_user_progress_paths_are_isolated) ... ok
+test_rag_index_requires_completion_marker (test_cloud_deployment.CloudDeploymentTests.test_rag_index_requires_completion_marker) ... ok
+test_settings_read_environment_without_exposing_key (test_cloud_deployment.CloudDeploymentTests.test_settings_read_environment_without_exposing_key) ... ok
+test_all_modes_block_incomplete_grading (test_core.PrototypeCoreTests.test_all_modes_block_incomplete_grading) ... ok
+test_chat_numeric_answer_is_not_saved (test_core.PrototypeCoreTests.test_chat_numeric_answer_is_not_saved) ... ok
+test_completed_quiz_can_close_without_losing_grade (test_core.PrototypeCoreTests.test_completed_quiz_can_close_without_losing_grade) ... ok
+test_corpus_counts (test_core.PrototypeCoreTests.test_corpus_counts) ... ok
+test_hint_limits_follow_stage (test_core.PrototypeCoreTests.test_hint_limits_follow_stage) ... ok
+test_local_retrieval (test_core.PrototypeCoreTests.test_local_retrieval) ... ok
+test_numeric_stages_are_configured (test_core.PrototypeCoreTests.test_numeric_stages_are_configured) ... ok
+test_public_questions_do_not_contain_answers (test_core.PrototypeCoreTests.test_public_questions_do_not_contain_answers) ... ok
+test_quiz_memory_and_grade (test_core.PrototypeCoreTests.test_quiz_memory_and_grade) ... ok
+test_public_loading_message_is_user_friendly (test_public_view.PublicViewTests.test_public_loading_message_is_user_friendly) ... ok
+test_public_prompt_hides_internal_terms (test_public_view.PublicViewTests.test_public_prompt_hides_internal_terms) ... ok
+test_public_settings_are_loaded (test_public_view.PublicViewTests.test_public_settings_are_loaded) ... ok
+test_public_ui_uses_friendly_source_label (test_public_view.PublicViewTests.test_public_ui_uses_friendly_source_label) ... ok
+test_agent_token_stream_and_trace (test_streaming.StreamingTests.test_agent_token_stream_and_trace) ... ok
+test_answer_button_sits_above_chat_input (test_ui_source.UISourceTests.test_answer_button_sits_above_chat_input) ... ok
+test_manual_scroll_dismisses_answer_button (test_ui_source.UISourceTests.test_manual_scroll_dismisses_answer_button) ... ok
+test_quiz_uses_radio_and_auto_save_callback (test_ui_source.UISourceTests.test_quiz_uses_radio_and_auto_save_callback) ... ok
+test_stage_setting_uses_gauge_slider (test_ui_source.UISourceTests.test_stage_setting_uses_gauge_slider)
+수업 단계는 드롭다운이 아니라 가로 게이지형 슬라이더여야 한다. ... ok
+test_streaming_does_not_force_continuous_scroll (test_ui_source.UISourceTests.test_streaming_does_not_force_continuous_scroll) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.059s
+
+OK

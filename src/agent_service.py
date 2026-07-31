@@ -31,11 +31,30 @@ def build_system_prompt(
     retrieval_mode: str,
     *,
     cat_mode: bool = False,
+    public_mode: bool = False,
 ) -> str:
     """현재 수업 모드와 검색 상태를 반영한 System Prompt를 만든다."""
 
     mode = STRICTNESS_CONFIG[strictness]
     strict_rules = "\n".join(f"- {rule}" for rule in mode["rules"])
+    retrieval_status = (
+        "검색 방식은 내부 처리 정보이며 사용자에게 공개하지 않는다."
+        if public_mode
+        else f"현재 검색 모드는 {retrieval_mode}다."
+    )
+
+    visibility_rules = (
+        """
+
+[공개 화면 규칙]
+- 사용자가 이해할 수 있는 학습 용어만 사용한다.
+- Agent, Tool, Retriever, Chroma, 벡터 DB, 임베딩, record_id, source_id, 내부 파일 경로를 답변 본문에 노출하지 않는다.
+- 검색을 사용했더라도 '관련 학습자료를 참고했다'고만 자연스럽게 표현한다.
+- 답변 근거는 별도 UI에서 제공하므로 본문 끝에 내부 식별자를 나열하지 않는다.
+"""
+        if public_mode
+        else ""
+    )
 
     cat_rules = (
         """
@@ -53,7 +72,7 @@ def build_system_prompt(
     return f"""
 너는 SQLD 자격증 취득을 돕는 교사형 챗봇이다.
 현재 수업 모드는 {mode['title']}이고, 내부 모드 번호는 {strictness}다.
-현재 검색 모드는 {retrieval_mode}다.
+{retrieval_status}
 
 [핵심 원칙]
 1. SQLD 시험 안내·개념·비교·SQL 설명에는 반드시 search_sqld_knowledge 또는 get_sqld_curriculum 도구를 먼저 사용한다.
@@ -69,6 +88,7 @@ def build_system_prompt(
 11. 도구 결과를 그대로 장황하게 복사하지 말고 시험 준비에 맞게 간결하게 재구성한다.
 12. 내부 추론 과정은 공개하지 않는다. 최종 결론과 근거만 제시한다.
 13. 사용자가 답 번호를 채팅으로 보내면 저장하려 하지 말고 문제 카드의 선택지를 누르도록 안내한다.
+{visibility_rules}
 {cat_rules}
 [현재 수업 모드의 실제 규칙]
 {strict_rules}
@@ -79,7 +99,7 @@ def build_system_prompt(
 - 핵심 규칙 3~6개
 - 간단한 예시 또는 SQL
 - 자주 틀리는 지점
-- 검색 근거의 단원·출처 ID
+- 관련 단원
 
 문제를 출제한 뒤에는 문제 본문을 다시 복사하지 말고 다음만 짧게 안내한다.
 - 아래 현재 문제 카드에서 답 번호를 선택한다.
@@ -284,6 +304,7 @@ def build_agent(
             memory.strictness,
             rag.mode_label(),
             cat_mode=cat_mode,
+            public_mode=settings.public_mode,
         ),
         checkpointer=checkpointer,
     )

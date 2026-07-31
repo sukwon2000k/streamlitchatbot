@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "required_files": {
+    "app.py": true,
+    "requirements.txt": true,
+    ".gitignore": true,
+    ".streamlit/config.toml": true,
+    ".streamlit/secrets.toml.example": true,
+    "data/curriculum/sqld_curriculum.json": true,
+    "data/rag/sqld_all_public_rag.jsonl": true,
+    "data/quiz/sqld_question_bank_prompt.jsonl": true,
+    "private/sqld_question_bank_private.jsonl": true
+  },
+  "security": {
+    "env_is_ignored": true,
+    "streamlit_secrets_is_ignored": true,
+    "runtime_sessions_are_ignored": true,
+    "vector_db_is_ignored": true
+  },
+  "configuration": {
+    "api_key_configured": false,
+    "deployment_mode": "local",
+    "multi_user_mode": true,
+    "auto_build_rag_index": false,
+    "admin_tools_available": false,
+    "max_llm_calls_per_session": 30,
+    "show_debug_errors": false,
+    "public_mode": true,
+    "show_tech_details": false,
+    "show_answer_sources": true
+  }
+}

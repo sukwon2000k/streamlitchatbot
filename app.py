@@ -100,7 +100,11 @@ def load_services() -> tuple[
             auto_error = (
                 f"{type(exc).__name__}: {exc}"
                 if settings.show_debug_errors
-                else "자동 RAG 인덱스 생성에 실패해 키워드 검색으로 동작합니다."
+                else (
+                    "일부 검색 기능을 준비하지 못했지만 기본 검색으로 계속 이용할 수 있어요."
+                    if settings.public_mode
+                    else "자동 RAG 인덱스 생성에 실패해 키워드 검색으로 동작합니다."
+                )
             )
 
     return curriculum, rag, quiz, auto_report, auto_error
@@ -430,7 +434,7 @@ def current_teacher_context() -> dict:
 
 
 def render_sidebar() -> None:
-    """자격증·수업 단계·실행 상태와 보호된 관리자 기능을 그린다."""
+    """자격증·수업 단계·학습 상태와 보호된 관리자 기능을 그린다."""
 
     memory = get_memory()
 
@@ -446,9 +450,9 @@ def render_sidebar() -> None:
 
         selected_cert_config = CERT_CONFIG[st.session_state.selected_cert]
         if selected_cert_config["ready"]:
-            st.success("SQLD 학습자료 연결됨")
+            st.success("SQLD 학습 기능을 이용할 수 있어요.")
         else:
-            st.warning("선택 UI만 준비됨 · 실제 데이터는 SQLD만 연결")
+            st.warning("이 자격증은 아직 준비 중이에요. 현재는 SQLD만 이용할 수 있어요.")
 
         selected_level = st.select_slider(
             "수업 단계",
@@ -464,7 +468,7 @@ def render_sidebar() -> None:
                 st.session_state.cat_mode_enabled = False
                 st.session_state.cat_trigger_streak = 0
                 append_teacher_notice(
-                    "수업 모드가 바뀌어서 고양이 모드를 종료했어. "
+                    "수업 단계가 바뀌어서 고양이 모드를 종료했어. "
                     "고양이 모드는 1단계에서만 사용할 수 있어."
                 )
                 request_scroll_to_bottom()
@@ -482,60 +486,79 @@ def render_sidebar() -> None:
             )
 
         st.divider()
-        st.subheader("실행 상태")
-        mode_label = (
-            "LangChain Agent + LLM"
-            if SETTINGS.llm_enabled
-            else "오프라인 데모 라우터"
-        )
-        st.markdown(f"**응답 모드:** {mode_label}")
-        st.markdown(f"**검색 모드:** {rag_service.mode_label()}")
-        st.caption(
-            f"RAG 레코드 {rag_service.record_count}개 · "
-            f"문제은행 {quiz_service.question_count}문항"
-        )
 
-        if SETTINGS.llm_enabled:
-            st.caption(f"모델: {SETTINGS.chat_model}")
+        if SETTINGS.technical_details_visible:
+            # 과제 발표나 개발 점검에서만 내부 실행 상태를 표시한다.
+            st.subheader("기술 정보")
+            mode_label = (
+                "LangChain Agent + LLM"
+                if SETTINGS.llm_enabled
+                else "오프라인 데모 라우터"
+            )
+            st.markdown(f"**응답 모드:** {mode_label}")
+            st.markdown(f"**검색 모드:** {rag_service.mode_label()}")
+            st.caption(
+                f"RAG 레코드 {rag_service.record_count}개 · "
+                f"문제은행 {quiz_service.question_count}문항"
+            )
+
+            if SETTINGS.llm_enabled:
+                st.caption(f"모델: {SETTINGS.chat_model}")
+                remaining = SETTINGS.llm_calls_remaining(
+                    int(st.session_state.get("llm_call_count", 0))
+                )
+                if remaining is None:
+                    st.caption("현재 세션 LLM 호출: 제한 없음")
+                else:
+                    st.caption(f"현재 세션 LLM 호출 잔여: {remaining}회")
+            else:
+                st.info(
+                    "API 키가 없어도 목차·키워드 검색·문제·채점은 동작합니다."
+                )
+
+            if rag_service.vector_index_ready():
+                st.success("Chroma 인덱스 준비 완료")
+            else:
+                st.warning("Chroma 인덱스 미생성 · 현재 키워드 검색 사용")
+
+            if RAG_AUTO_BUILD_ERROR and not rag_service.vector_index_ready():
+                st.error(RAG_AUTO_BUILD_ERROR)
+            elif (
+                RAG_AUTO_BUILD_REPORT
+                and RAG_AUTO_BUILD_REPORT.get("status") == "created"
+                and rag_service.vector_index_ready()
+            ):
+                st.caption(
+                    "서버 시작 시 RAG 인덱스를 자동 생성했습니다. "
+                    f"저장 문서: {RAG_AUTO_BUILD_REPORT.get('stored_documents', 0)}개"
+                )
+        else:
+            # 지인 공개 화면에서는 구현 용어 대신 사용할 수 있는 기능만 안내한다.
+            st.subheader("이용 안내")
+            st.caption("개념 설명 · 문제 풀이 · 채점 · 학습 현황을 이용할 수 있어요.")
+
             remaining = SETTINGS.llm_calls_remaining(
                 int(st.session_state.get("llm_call_count", 0))
             )
-            if remaining is None:
-                st.caption("현재 세션 LLM 호출: 제한 없음")
-            else:
-                st.caption(f"현재 세션 LLM 호출 잔여: {remaining}회")
-        else:
-            st.info(
-                "API 키가 없어도 목차·키워드 검색·문제·채점은 동작합니다. "
-                "로컬은 .env, Streamlit Cloud는 앱 Secrets에 "
-                "OPENAI_API_KEY를 입력하세요."
-            )
+            if SETTINGS.llm_enabled and remaining is not None:
+                st.caption(f"이번 접속의 맞춤 설명: {remaining}회 남음")
+            elif not SETTINGS.llm_enabled:
+                st.info(
+                    "현재 기본 학습 모드로 이용 중이에요. "
+                    "목차, 문제 풀이, 채점 기능은 계속 사용할 수 있어요."
+                )
 
-        if rag_service.vector_index_ready():
-            st.success("Chroma 인덱스 준비 완료")
-        else:
-            st.warning("Chroma 인덱스 미생성 · 현재 키워드 검색 사용")
+            if RAG_AUTO_BUILD_ERROR and not rag_service.vector_index_ready():
+                st.warning(
+                    "일부 검색 기능을 준비 중이에요. "
+                    "기본 검색으로 계속 이용할 수 있습니다."
+                )
 
-        if RAG_AUTO_BUILD_ERROR and not rag_service.vector_index_ready():
-            st.error(RAG_AUTO_BUILD_ERROR)
-        elif (
-            RAG_AUTO_BUILD_REPORT
-            and RAG_AUTO_BUILD_REPORT.get("status") == "created"
-            and rag_service.vector_index_ready()
-        ):
-            st.caption(
-                "서버 시작 시 RAG 인덱스를 자동 생성했습니다. "
-                f"저장 문서: {RAG_AUTO_BUILD_REPORT.get('stored_documents', 0)}개"
-            )
-
-        # 공개 방문자가 임베딩 비용을 반복 발생시키지 못하도록 재생성 버튼은
-        # Secrets에서 관리자 기능과 비밀번호를 켠 경우에만 표시한다.
+        # 공개 방문자가 인덱스 재생성 비용을 발생시키지 못하도록 관리자에게만 표시한다.
         if SETTINGS.enable_admin_tools:
-            with st.expander("관리자 도구", expanded=False):
+            with st.expander("관리자 설정", expanded=False):
                 if not SETTINGS.admin_password:
-                    st.warning(
-                        "ENABLE_ADMIN_TOOLS=true이지만 ADMIN_PASSWORD가 비어 있습니다."
-                    )
+                    st.warning("관리자 비밀번호가 설정되지 않았습니다.")
                 else:
                     entered_password = st.text_input(
                         "관리자 비밀번호",
@@ -549,40 +572,36 @@ def render_sidebar() -> None:
                     if entered_password and not authenticated:
                         st.error("관리자 비밀번호가 맞지 않습니다.")
 
-                    if authenticated:
-                        if st.button(
-                            "RAG 인덱스 강제 재생성",
-                            key="rebuild_rag_admin",
-                            use_container_width=True,
-                        ):
-                            if not SETTINGS.openai_api_key:
-                                st.error(
-                                    "OPENAI_API_KEY를 .env 또는 Cloud Secrets에 설정하세요."
+                    if authenticated and st.button(
+                        "학습자료 검색 인덱스 다시 만들기",
+                        key="rebuild_rag_admin",
+                        use_container_width=True,
+                    ):
+                        if not SETTINGS.openai_api_key:
+                            st.error("서버의 API 설정을 먼저 확인하세요.")
+                        else:
+                            try:
+                                with st.status(
+                                    "학습자료 검색 기능을 준비하는 중입니다...",
+                                    expanded=False,
+                                ):
+                                    report = rag_service.ensure_index(force=True)
+                                st.success(
+                                    f"완료: {report['stored_documents']}개 자료를 반영했습니다."
                                 )
-                            else:
-                                try:
-                                    with st.status(
-                                        "문서를 임베딩하고 Chroma에 저장하는 중입니다...",
-                                        expanded=False,
-                                    ):
-                                        report = rag_service.ensure_index(force=True)
-                                    st.success(
-                                        f"완료: {report['stored_documents']}개 문서를 "
-                                        f"{report['collection']} 컬렉션에 저장했습니다."
-                                    )
-                                    st.rerun()
-                                except Exception as exc:
-                                    print(
-                                        f"[관리자 RAG 재생성 실패] "
-                                        f"{type(exc).__name__}: {exc}",
-                                        flush=True,
-                                    )
-                                    message = (
-                                        f"인덱스 생성 실패: {type(exc).__name__}: {exc}"
-                                        if SETTINGS.show_debug_errors
-                                        else "인덱스 생성에 실패했습니다. Cloud 로그를 확인하세요."
-                                    )
-                                    st.error(message)
+                                st.rerun()
+                            except Exception as exc:
+                                print(
+                                    f"[관리자 RAG 재생성 실패] "
+                                    f"{type(exc).__name__}: {exc}",
+                                    flush=True,
+                                )
+                                message = (
+                                    f"인덱스 생성 실패: {type(exc).__name__}: {exc}"
+                                    if SETTINGS.show_debug_errors
+                                    else "검색 기능을 다시 만드는 데 실패했습니다. 서버 로그를 확인하세요."
+                                )
+                                st.error(message)
 
         current_quiz = memory.current_quiz
         if current_quiz and not current_quiz.get("completed_at"):
@@ -651,9 +670,19 @@ def render_chat_history() -> None:
                 unsafe_allow_html=True,
             )
             st.markdown(message["content"])
-            render_retrieval_expander(message.get("retrieval", []))
-            render_grade_expander(message.get("grade"))
-            render_tool_trace(message.get("tool_trace", []))
+            render_retrieval_expander(
+                message.get("retrieval", []),
+                show_sources=SETTINGS.show_answer_sources,
+                technical_details=SETTINGS.technical_details_visible,
+            )
+            render_grade_expander(
+                message.get("grade"),
+                technical_details=SETTINGS.technical_details_visible,
+            )
+            render_tool_trace(
+                message.get("tool_trace", []),
+                visible=SETTINGS.technical_details_visible,
+            )
 
             if message.get("message_type") in {"welcome", "menu"}:
                 st.caption(
@@ -748,6 +777,7 @@ def build_offline_router() -> OfflineRouter:
         rag=rag_service,
         quiz=quiz_service,
         memory=get_memory(),
+        public_mode=SETTINGS.public_mode,
     )
 
 
@@ -790,8 +820,8 @@ def stream_assistant_response(user_prompt: str) -> tuple[str, list[dict[str, str
 
         if not teacher["config"]["ready"]:
             assistant_text = apply_teacher_voice(
-                f"{teacher['selected_cert']} 자료는 아직 연결하지 않았습니다. "
-                "현재 제출용 프로토타입은 SQLD만 실제로 동작합니다."
+                f"{teacher['selected_cert']} 학습 기능은 아직 준비 중이야. "
+                "현재는 SQLD를 선택해서 이용해줘."
             )
             st.write_stream(stream_text_chunks(assistant_text))
             return assistant_text, trace
@@ -821,8 +851,8 @@ def stream_assistant_response(user_prompt: str) -> tuple[str, list[dict[str, str
             if remaining == 0:
                 fallback_text = build_offline_router().handle(user_prompt)
                 assistant_text = apply_teacher_voice(
-                    "이번 브라우저 세션의 AI 답변 사용 한도에 도달했어. "
-                    "비용이 들지 않는 로컬 학습 기능으로 처리할게.\n\n"
+                    "이번 접속에서 맞춤 설명 이용 횟수를 모두 사용했어. "
+                    "문제 풀이와 기본 학습자료 설명은 계속 이용할 수 있어.\n\n"
                     f"{fallback_text}"
                 )
                 trace = [
@@ -862,7 +892,7 @@ def stream_assistant_response(user_prompt: str) -> tuple[str, list[dict[str, str
                 )
 
                 waiting = st.empty()
-                waiting.caption(apply_teacher_voice("자료와 도구를 확인하고 있어요..."))
+                waiting.caption(apply_teacher_voice("관련 학습자료를 살펴보고 있어요..."))
 
                 def visible_stream() -> Iterator[str]:
                     first_chunk = True
@@ -889,8 +919,8 @@ def stream_assistant_response(user_prompt: str) -> tuple[str, list[dict[str, str
                     else ""
                 )
                 assistant_text = apply_teacher_voice(
-                    "Agent 연결이 일시적으로 불안정해 로컬 학습 기능으로 "
-                    f"처리했어.{error_detail}\n\n{fallback_text}"
+                    "잠시 연결이 불안정해서 기본 학습자료로 "
+                    f"답변했어.{error_detail}\n\n{fallback_text}"
                 )
                 trace = memory.last_tool_trace
                 st.write_stream(stream_text_chunks(assistant_text))

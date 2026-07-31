@@ -65,12 +65,40 @@ MULTI_USER_MODE = "true"
 AUTO_BUILD_RAG_INDEX = "true"
 MAX_LLM_CALLS_PER_SESSION = "30"
 SHOW_DEBUG_ERRORS = "false"
+PUBLIC_MODE = "true"
+SHOW_TECH_DETAILS = "false"
+SHOW_ANSWER_SOURCES = "true"
 
 ENABLE_ADMIN_TOOLS = "false"
 ADMIN_PASSWORD = ""
 ```
 
 Secrets의 최상위 값은 환경변수로도 제공된다. 이 프로젝트는 환경변수와 `st.secrets`를 모두 확인하므로 `.env`가 없어도 같은 변수명으로 정상 작동한다.
+
+
+## 지인에게 공개할 때의 화면 설정
+
+현재 견본은 일반 사용자용 화면으로 설정되어 있다.
+
+```toml
+PUBLIC_MODE = "true"
+SHOW_TECH_DETAILS = "false"
+SHOW_ANSWER_SOURCES = "true"
+```
+
+이 상태에서는 다음 내부 정보가 화면에 나오지 않는다.
+
+```text
+Agent / Tool 실행 기록
+Chroma 또는 키워드 검색 방식
+임베딩 모델명
+record_id와 source_id
+RAG 자료 수와 내부 오류
+```
+
+대신 사용자는 `답변 근거 보기`에서 관련 SQLD 단원과 핵심 참고 내용만 확인한다.
+과제 시연 화면이 다시 필요하면 `SHOW_TECH_DETAILS = "true"`로 변경하고 앱을 재부팅한다.
+`답변 근거 보기` 자체를 숨기려면 `SHOW_ANSWER_SOURCES = "false"`로 변경한다.
 
 ## 5. 첫 실행 시 일어나는 일
 
