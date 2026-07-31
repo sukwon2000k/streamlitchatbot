@@ -334,10 +334,29 @@ def _content_to_text(content: Any) -> str:
 
 
 def _token_text(token: Any) -> str:
-    """메시지 청크에서 화면에 보여 줄 자연어 토큰만 추출한다."""
+    """사용자 화면에 표시할 최종 AI 답변 토큰만 추출한다.
 
-    # Tool 호출 데이터는 답변 본문으로 출력하지 않는다.
-    if getattr(token, "tool_call_chunks", None):
+    LangGraph의 ``messages`` 스트림에는 최종 답변뿐 아니라 ToolMessage도
+    함께 들어올 수 있다. Tool이 반환한 RAG 원문은 LLM의 내부 Context로만
+    사용하고, 채팅 본문에는 노출하지 않는다.
+    """
+
+    message_type = str(getattr(token, "type", "")).lower()
+    class_name = token.__class__.__name__.lower()
+
+    # 검색 Tool과 다른 함수가 반환한 원문은 사용자 답변으로 출력하지 않는다.
+    if (
+        message_type in {"tool", "function"}
+        or "toolmessage" in class_name
+        or "functionmessage" in class_name
+    ):
+        return ""
+
+    # AI가 Tool을 호출하기 위해 생성한 인자와 호출 청크도 숨긴다.
+    if (
+        getattr(token, "tool_call_chunks", None)
+        or getattr(token, "tool_calls", None)
+    ):
         return ""
 
     direct_text = getattr(token, "text", None)
@@ -345,18 +364,26 @@ def _token_text(token: Any) -> str:
         return direct_text
 
     content = getattr(token, "content", None)
+
     if isinstance(content, str):
         return content
+
     if isinstance(content, list):
         parts: list[str] = []
+
         for block in content:
             if isinstance(block, str):
                 parts.append(block)
-            elif isinstance(block, dict) and block.get("type") in {"text", "output_text"}:
-                text = block.get("text") or block.get("content")
-                if text:
-                    parts.append(str(text))
+            elif (
+                isinstance(block, dict)
+                and block.get("type") in {"text", "output_text"}
+            ):
+                block_text = block.get("text") or block.get("content")
+                if block_text:
+                    parts.append(str(block_text))
+
         return "".join(parts)
+
     return ""
 
 
@@ -453,7 +480,19 @@ def stream_agent(
                 if event_type == "messages":
                     data = event.get("data")
                     if isinstance(data, (tuple, list)) and len(data) == 2:
-                        token, _metadata = data
+                        token, metadata = data
+
+                        # Tool 노드에서 발생한 메시지는 ToolMessage의 원문이므로
+                        # 최종 답변 스트림에 섞지 않는다.
+                        node_name = ""
+                        if isinstance(metadata, dict):
+                            node_name = str(
+                                metadata.get("langgraph_node", "")
+                            ).lower()
+
+                        if "tool" in node_name:
+                            continue
+
                         text = _token_text(token)
                         if text:
                             streamed_parts.append(text)
