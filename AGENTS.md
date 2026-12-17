@@ -1,0 +1,13 @@
+# SQLD AI Tutor 작업 안내
+
+“방금 공부한 개념을 문제로 풀 수 있을까”라는 고민에서 출발한 사용 흐름을 유지한다.
+
+기술은 Python · Streamlit · LangChain · Agent / Tool · Chroma · RAG · OpenAI API · 키워드 검색 · 세션 상태 · 학습 이력를 사용한다.
+
+실제 화면만 연결하고 팀 기여와 AI 활용 범위를 구분한다. 개인 정보, 비밀 키, 비공개 링크를 올리지 않는다. 문서 변경 시 기존 실행 절차와 테스트 기록을 보존한다.
+
+## 실행과 확인
+
+가상환경에서 `python -m pip install -r requirements.txt` 후 `python -m streamlit run app.py`를 실행합니다. AI 기능에 필요한 키와 인덱스 설정은 아래 기존 문서에 정리했습니다.
+
+`python -m unittest discover -s tests`로 테스트를 탐색한다.
