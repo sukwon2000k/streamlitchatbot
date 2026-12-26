@@ -2,11 +2,14 @@
 
 **방금 읽은 SQL 개념을 문제로 풀면**
 
+[전체 프로젝트](https://github.com/sukwon2000k/developer-portfolio)　·　[채점 코드](https://github.com/sukwon2000k/streamlitchatbot/blob/main/src/quiz_service.py)　·　[PDF 29쪽](https://sukwon-dev.broaddeer.chatgpt.site/assets/sukwon-portfolio.pdf#page=29)
+
+| 개인 | LangChain · Chroma |
+| --- | --- |
+| **담당** | 학습 자료 선별과 RAG 검색·출제·채점 설계 |
+| **검증 기록** | 정답 ID 190쌍을 대조하고 실제 OpenAI API 호출을 제외한 단위 테스트 22개를 통과했습니다. |
+
 SQLD를 준비하던 중 수업에서 AI 챗봇 과제가 나왔습니다. 개념을 읽을 때는 알 것 같다가도 문제로 만나면 헷갈려서, 공부한 자리에서 바로 문제를 풀 수 있게 만들었습니다.
-
-개인 프로젝트 · 학습 자료 선별, 검색과 채점 흐름
-
-[전체 프로젝트](https://github.com/sukwon2000k/developer-portfolio)
 
 <img src="https://raw.githubusercontent.com/sukwon2000k/developer-portfolio/main/screens/tutor.webp" width="825" alt="질문과 연습문제 선택">
 
